@@ -116,18 +116,6 @@ Do not expose Vite as a production server or grant an HTTP LAN origin secure
 context privileges. The public deployment uses GitHub Pages over HTTPS. A
 future offline appliance should serve `dist/` from loopback or trusted HTTPS.
 
-## Verified support
-
-| Path                          | Status              | Evidence                     |
-| ----------------------------- | ------------------- | ---------------------------- |
-| Keyboard demo                 | Verified            | Automated Chromium tests     |
-| Web MIDI permission denial    | Verified            | Unit and browser tests       |
-| Web MIDI protocol/lifecycle   | Verified with fakes | Unit tests                   |
-| MIDI hardware on macOS/Chrome | Not yet verified    | Manual verification pending  |
-| Android-x86 media PC          | Not yet verified    | Retained as a roadmap target |
-
-Claims move to “verified” only after the exact platform and result are recorded.
-
 ## Agent-assisted development
 
 AI agents are an explicit part of this repository's engineering process—not a
