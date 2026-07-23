@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A safe, hardware-optional MIDI visualizer built with Web MIDI, Canvas, and TypeScript."
+    />
+    <meta name="theme-color" content="#070910" />
+    <title>MIDI Visuals</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="stage" aria-label="MIDI-reactive visual canvas">
+        MIDI events update the canvas color. Use the event log for a text
+        alternative.
+      </canvas>
+
+      <section
+        id="welcome"
+        class="panel"
+        aria-labelledby="welcome-title"
+        hidden
+      >
+        <p class="eyebrow">Web MIDI + Canvas</p>
+        <h1 id="welcome-title">Make notes visible.</h1>
+        <p class="intro">
+          Try the visualizer with your keyboard, or connect a MIDI controller in
+          a compatible browser.
+        </p>
+        <p class="safety-note">
+          Visuals change brightness. Safe mode rate-limits full-screen changes;
+          S toggles unrestricted changes. Reduced-motion preferences are
+          respected. Press Escape at any time to black out the canvas.
+        </p>
+        <div class="welcome-actions">
+          <button id="try-demo" class="primary" type="button">Try demo</button>
+          <button id="connect-midi" type="button">Connect MIDI</button>
+        </div>
+      </section>
+
+      <div id="status" role="status" aria-live="polite">Starting MIDI…</div>
+      <div id="fps" aria-hidden="true"></div>
+      <div
+        id="log"
+        role="log"
+        aria-label="Decoded MIDI event log"
+        aria-live="off"
+        tabindex="0"
+      ></div>
+
+      <section id="command-guide" aria-label="Keyboard commands" hidden>
+        <p
+          id="safe-mode-command"
+          class="command-line active"
+          aria-label="S Safe Mode active"
+          aria-live="polite"
+        >
+          <kbd>S</kbd><span>Safe Mode</span>
+        </p>
+        <p class="command-line"><kbd>H</kbd><span>Toggle UI</span></p>
+        <p class="command-line"><kbd>[1–0]</kbd><span>Trigger Scene</span></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
